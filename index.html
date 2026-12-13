@@ -943,7 +943,7 @@
 
 
           <details class="input-section" id="lumpSumSection">
-            <summary>Lump sum additions / removals</summary>
+            <summary>Lump sum additions / removals (before tax)</summary>
             <div class="section-content">
 
               <p class="disclaimer">
@@ -1892,7 +1892,7 @@
           <input class="hidden-file-input" type="file" id="importFileInput" accept="application/json,.json" />
 
           <p class="disclaimer">
-            This is an educational calculator, not financial, tax, or investment advice. Inputs autosave in this browser and can also be exported/imported as JSON. Chart display can show before-tax or simplified after-tax income. Tax uses simplified 2026 federal and provincial/territorial brackets and basic personal amounts only. CPP/OAS start-age adjustments use month-aware federal percentage rules and assume the entered CPP/OAS amounts are age-65 baselines. OAS is increased by 10% from age 75 onward. In two-person mode, after Person 1 dies, Person 2 receives a simplified survivor CPP amount equal to 37.5% of Person 1's adjusted CPP while Person 2 is under age 65, increasing to 60% at age 65 and older. Other annual income is included only between the selected start and end ages. Income requirement adjustments are applied from the selected person's selected age onward as exact dollar changes, with no inflation scaling. Lump sum additions/removals are one-time absolute dollar changes to the selected person's selected account and are not inflation adjusted. Life insurance death benefits are one-time fixed exact-dollar deposits to the selected living beneficiary's non-registered account when death occurs within the selected coverage ages; insurance benefits are not inflation adjusted. Month-aware lump sum additions/removals and home sale proceeds are applied in the exact selected projection month, before that month's investment growth and withdrawal calculations. RRSP/TFSA contributions, retirement withdrawals, RRIF minimums, and investment compounding are modelled monthly. Projection reporting shows the exact current age, the exact first retirement month, then whole-age-year periods thereafter. Age at death is selected by year only and is treated as the start of that age year. Mandatory RRIF minimum withdrawals are shown separately in light blue. When Spend surplus is selected, retirement income above the required after-tax target is treated as spent and leaves the investment model. When Save surplus in GIC is selected, estimated after-tax retirement-income surplus is moved to a separate surplus savings/GIC balance and can be used before additional long-term investment withdrawals. Investment returns are reduced by the selected investment management fee in all views, and are additionally reduced by inflation in constant dollar view; inflation adjusted view uses nominal returns. Spousal RRSP/TFSA transfer is simplified:
+            This is an educational calculator, not financial, tax, or investment advice. Inputs autosave in this browser and can also be exported/imported as JSON. Chart display can show before-tax or simplified after-tax income. Tax uses simplified 2026 federal and provincial/territorial brackets and basic personal amounts only. CPP/OAS start-age adjustments use month-aware federal percentage rules and assume the entered CPP/OAS amounts are age-65 baselines. OAS is increased by 10% from age 75 onward. In two-person mode, after Person 1 dies, Person 2 receives a simplified survivor CPP amount equal to 37.5% of Person 1's adjusted CPP while Person 2 is under age 65, increasing to 60% at age 65 and older. Other annual income is included only between the selected start and end ages. Income requirement adjustments are applied from the selected person's selected age onward as exact dollar changes, with no inflation scaling. RRSP/RRIF lump sum tax is estimated on top of annualized regular income in each projection period, deducted from proceeds only; TFSA and non-registered withdrawals have no additional modeled tax. Lump sum additions/removals are one-time absolute dollar changes to the selected person's selected account and are not inflation adjusted. Life insurance death benefits are one-time fixed exact-dollar deposits to the selected living beneficiary's non-registered account when death occurs within the selected coverage ages; insurance benefits are not inflation adjusted. Month-aware lump sum additions/removals and home sale proceeds are applied in the exact selected projection month, before that month's investment growth and withdrawal calculations. RRSP/TFSA contributions, retirement withdrawals, RRIF minimums, and investment compounding are modelled monthly. Projection reporting shows the exact current age, the exact first retirement month, then whole-age-year periods thereafter. Age at death is selected by year only and is treated as the start of that age year. Mandatory RRIF minimum withdrawals are shown separately in light blue. When Spend surplus is selected, retirement income above the required after-tax target is treated as spent and leaves the investment model. When Save surplus in GIC is selected, estimated after-tax retirement-income surplus is moved to a separate surplus savings/GIC balance and can be used before additional long-term investment withdrawals. Investment returns are reduced by the selected investment management fee in all views, and are additionally reduced by inflation in constant dollar view; inflation adjusted view uses nominal returns. Spousal RRSP/TFSA transfer is simplified:
             remaining registered and TFSA balances are assumed to transfer fully to the survivor when one person dies.
           </p>
         </div>
@@ -2082,7 +2082,7 @@
                       <th>Surplus / shortfall</th>
                       <th>Req. change</th>
                       <th>Adjustment description</th>
-                      <th>Lump sum net change</th>
+                      <th>Lump sum net change (gross)</th><th>Gross withdrawals</th><th>Estimated lump sum tax</th><th>Net withdrawal proceeds</th>
                       <th>Lump sum purpose</th>
                       <th>Lump sum shortfall</th>
                       <th>Combined RRSP/RRIF</th>
@@ -2114,7 +2114,7 @@
                       <th>TFSA withdrawal</th>
                       <th>Non-reg withdrawal</th>
                       <th>Total income</th>
-                      <th>Taxable income</th>
+                      <th>Regular taxable income</th><th>Taxable lump sum</th><th>Total taxable income</th><th>Total income tax</th>
                       <th>Avg tax rate</th>
                       <th>Open RRSP/RRIF</th>
                       <th>End RRSP/RRIF</th>
@@ -2144,7 +2144,7 @@
                         <th>TFSA withdrawal</th>
                         <th>Non-reg withdrawal</th>
                         <th>Total income</th>
-                        <th>Taxable income</th>
+                        <th>Regular taxable income</th><th>Taxable lump sum</th><th>Total taxable income</th><th>Total income tax</th>
                         <th>Avg tax rate</th>
                         <th>Open RRSP/RRIF</th>
                         <th>End RRSP/RRIF</th>

@@ -1,0 +1,1 @@
+Automatic incremental lump-sum tax reporting. Existing regular income, balances and funding calculations unchanged. Tax estimated using annualized regular income per projection period plus actual RRSP/RRIF lump sum; no calendar-year reconciliation. TFSA and non-registered withdrawals have no additional modeled tax. Deploy private server first, then public frontend.

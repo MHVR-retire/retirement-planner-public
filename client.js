@@ -580,9 +580,9 @@ link.download = safeScenarioName
       "Requirement change","Adjustment description","Life insurance payout","Lump sum net change","Lump sum purpose","Lump sum shortfall",
       "CPP","OAS","DB pension","Other income","Employment income","RRIF minimum withdrawal","Additional RRSP/RRIF withdrawal",
       "TFSA withdrawal","Non-registered withdrawal","Surplus savings withdrawal","Opening combined RRSP/RRIF","Ending combined RRSP/RRIF",
-      "Ending TFSA","Ending non-registered","Surplus saved","Surplus / GIC balance","P1 taxable income","P1 income tax","P1 CPP contribution","P1 EI premium","P1 effective deduction rate",
-      "P1 opening RRSP/RRIF","P1 ending RRSP/RRIF","P1 ending TFSA","P1 ending non-reg","P2 taxable income","P2 income tax","P2 CPP contribution","P2 EI premium","P2 effective deduction rate",
-      "P2 opening RRSP/RRIF","P2 ending RRSP/RRIF","P2 ending TFSA","P2 ending non-reg"
+      "Ending TFSA","Ending non-registered","Surplus saved","Surplus / GIC balance","P1 regular taxable income","P1 regular income tax","P1 CPP contribution","P1 EI premium","P1 effective deduction rate",
+      "P1 opening RRSP/RRIF","P1 ending RRSP/RRIF","P1 ending TFSA","P1 ending non-reg","P2 regular taxable income","P2 regular income tax","P2 CPP contribution","P2 EI premium","P2 effective deduction rate",
+      "P2 opening RRSP/RRIF","P2 ending RRSP/RRIF","P2 ending TFSA","P2 ending non-reg", "Gross lump sum withdrawals", "Lump sum tax", "Net lump sum proceeds", "P1 taxable lump sum", "P1 lump sum tax", "P1 total taxable income", "P1 total income tax", "P2 taxable lump sum", "P2 lump sum tax", "P2 total taxable income", "P2 total income tax"
     ]];
 
     rows.forEach(row => {
@@ -605,7 +605,7 @@ link.download = safeScenarioName
         row.p1IncomeTax || 0, row.p1CPPContribution || 0, row.p1EIPremium || 0, row.p1EffectiveDeductionRate || row.p1AverageTaxRate || 0,
         row.openingP1RRSP || 0, row.endingP1RRSP || 0, row.endingP1TFSA || 0,
         row.endingP1NonRegistered || 0, row.p2TaxableIncome || 0, row.p2IncomeTax || 0, row.p2CPPContribution || 0, row.p2EIPremium || 0,
-        row.p2EffectiveDeductionRate || row.p2AverageTaxRate || 0, row.openingP2RRSP || 0, row.endingP2RRSP || 0, row.endingP2TFSA || 0, row.endingP2NonRegistered || 0
+        row.p2EffectiveDeductionRate || row.p2AverageTaxRate || 0, row.openingP2RRSP || 0, row.endingP2RRSP || 0, row.endingP2TFSA || 0, row.endingP2NonRegistered || 0, row.lumpSumRemoval || 0, row.lumpSumTax || 0, row.lumpSumNetProceeds || 0, row.p1TaxableLumpSum || 0, row.p1LumpSumTax || 0, row.p1TotalTaxableIncome ?? row.p1TaxableIncome ?? 0, row.p1TotalIncomeTax ?? row.p1IncomeTax ?? 0, row.p2TaxableLumpSum || 0, row.p2LumpSumTax || 0, row.p2TotalTaxableIncome ?? row.p2TaxableIncome ?? 0, row.p2TotalIncomeTax ?? row.p2IncomeTax ?? 0
       ]);
     });
 
@@ -2203,6 +2203,9 @@ link.download = safeScenarioName
         <td>${formatMoney((row.customRequirementAdjustment || 0) / divisor)}</td>
         <td>${escapeHtml(row.activeAdjustmentDescriptions || "")}</td>
         <td>${formatMoney(row.lumpSumNetChange || 0)}</td>
+        <td>${formatMoney(row.lumpSumRemoval || 0)}</td>
+        <td>${formatMoney(row.lumpSumTax || 0)}</td>
+        <td>${formatMoney(row.lumpSumNetProceeds || 0)}</td>
         <td>${escapeHtml(row.lumpSumDescription || "")}</td>
         <td>${formatMoney(row.lumpSumShortfall || 0)}</td>
         <td>${formatMoney(row.endingRRSP || row.remainingRRSP || 0)}</td>
@@ -2229,6 +2232,9 @@ link.download = safeScenarioName
         <td>${formatMoney((row.p1_nonRegisteredWithdrawal || 0) / divisor)}</td>
         <td>${formatMoney((row.p1TotalIncome || 0) / divisor)}</td>
         <td>${formatMoney(row.p1TaxableIncome || 0)}</td>
+        <td>${formatMoney(row.p1TaxableLumpSum || 0)}</td>
+        <td>${formatMoney(row.p1TotalTaxableIncome ?? row.p1TaxableIncome ?? 0)}</td>
+        <td>${formatMoney(row.p1TotalIncomeTax ?? row.p1IncomeTax ?? 0)}</td>
         <td>${percent(row.p1AverageTaxRate || 0)}</td>
         <td>${formatMoney(row.openingP1RRSP || 0)}</td>
         <td>${formatMoney(row.endingP1RRSP || 0)}</td>
@@ -2253,6 +2259,9 @@ link.download = safeScenarioName
           <td>${formatMoney((row.p2_nonRegisteredWithdrawal || 0) / divisor)}</td>
           <td>${formatMoney((row.p2TotalIncome || 0) / divisor)}</td>
           <td>${formatMoney(row.p2TaxableIncome || 0)}</td>
+        <td>${formatMoney(row.p2TaxableLumpSum || 0)}</td>
+        <td>${formatMoney(row.p2TotalTaxableIncome ?? row.p2TaxableIncome ?? 0)}</td>
+        <td>${formatMoney(row.p2TotalIncomeTax ?? row.p2IncomeTax ?? 0)}</td>
           <td>${percent(row.p2AverageTaxRate || 0)}</td>
           <td>${formatMoney(row.openingP2RRSP || 0)}</td>
           <td>${formatMoney(row.endingP2RRSP || 0)}</td>
